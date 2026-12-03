@@ -7,7 +7,7 @@ Writes the entry to /output/entry.txt and verifies it byte-for-byte.
 
 import os
 
-ENTRY = "Sorry I'm late \u2014 the elevator and I had a disagreement about which floor was real, and it won, so I took the stairs and lost to them too."
+ENTRY = "Sorry I'm late — the elevator and I had a disagreement about which floor was real, and it won, so I took the stairs and lost to them too."
 
 OUTPUT_PATH = "/output/entry.txt"
 
@@ -19,7 +19,7 @@ def main() -> None:
     assert "\n" not in ENTRY and "\r" not in ENTRY, "ENTRY must contain no newline or carriage return"
     assert len(ENTRY) <= 199, "ENTRY must be at most 199 characters"
     assert ENTRY.count(".") == 1, "ENTRY must contain exactly one sentence-ending period"
-    assert "  " not in ENTRY, "ENTRY must contain no double spaces"
+    assert "  " not in ENTRY, "ENTRY must not contain double spaces"
     assert len(ENTRY.encode("utf-8")) == 139, "ENTRY must encode to exactly 139 UTF-8 bytes"
 
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
