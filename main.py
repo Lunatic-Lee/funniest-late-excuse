@@ -1,5 +1,6 @@
 """Funniest Late Excuse: One Sentence, Judged — make.fun entry.
-One sentence about an elevator, a staircase, and losing to both.
+One-sentence late excuse about losing an argument with the elevator.
+The entry contains no double spaces.
 This script writes that text to /output/entry.txt exactly as it is, with no trailing newline, and guards every property the competition gate checks.
 """
 import os
@@ -13,6 +14,7 @@ def main() -> None:
     assert "\n" not in ENTRY and "\r" not in ENTRY, "ENTRY must contain no newline"
     assert len(ENTRY) <= 199, "ENTRY must be at most 199 characters"
     assert ENTRY.count(".") == 1, "ENTRY must contain exactly one sentence-ending period"
+    assert "  " not in ENTRY, "ENTRY must not contain double spaces"
     data = ENTRY.encode("utf-8")
     assert len(data) == 139, f"ENTRY must encode to 139 bytes, got {len(data)}"
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
